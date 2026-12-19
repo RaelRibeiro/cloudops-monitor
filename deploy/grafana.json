@@ -1,0 +1,75 @@
+{
+  "title": "Service health and spend",
+  "schemaVersion": 39,
+  "uid": "cloudops",
+  "panels": [
+    {
+      "type": "timeseries",
+      "id": 1,
+      "title": "Availability",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "probe_up"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 2,
+      "title": "Latency",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "probe_seconds"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 3,
+      "title": "Failures per second",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(probe_failures_total[5m])"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 4,
+      "title": "Monthly estimate",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "projected_monthly_usd"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    }
+  ]
+}
